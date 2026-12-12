@@ -21,13 +21,13 @@ export default function HeroOverlay({ loaded }) {
   useEffect(() => { const t = setInterval(() => setR((x) => (x + 1) % profile.roles.length), 2400); return () => clearInterval(t); }, []);
   let k = 0;
   return (
-    <div className="relative flex h-full flex-col justify-end gap-8 px-5 pb-8 md:flex-row md:items-end md:justify-between md:px-12 md:pb-12">
+    <div className="relative flex h-full flex-col justify-end gap-8 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] md:flex-row md:items-end md:justify-between md:px-12 md:pb-12">
       <div className="max-w-3xl">
         <motion.span initial={{ opacity: 0, y: 16 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, ease, delay: 0.3 }}
           className="glass mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm">
           <i className="h-2 w-2 animate-pulse rounded-full bg-mint" />{profile.status}
         </motion.span>
-        <h1 aria-label={profile.name} className="font-display text-[clamp(3.2rem,10vw,8.5rem)] font-extrabold leading-[.9] tracking-tighter">
+        <h1 aria-label={profile.name} className="font-display text-[clamp(3.2rem,16vw,5rem)] md:text-[clamp(3.2rem,10vw,8.5rem)] font-extrabold leading-[.9] tracking-tighter">
           {profile.name.split(' ').map((w) => (
             <span key={w} aria-hidden className="mr-[.2em] block overflow-hidden pb-[.08em] md:inline-block">
               {[...w].map((c) => (
@@ -50,9 +50,9 @@ export default function HeroOverlay({ loaded }) {
           <button className="btn btn-ghost" onClick={() => scrollToVh(OFFSETS.work)}>See my work</button>
         </motion.div>
       </div>
-      <motion.div initial={{ opacity: 0, x: 30 }} animate={loaded ? { opacity: 1, x: 0 } : {}} transition={{ delay: 1.5, duration: 0.8, ease }} className="glass flex gap-6 rounded-2xl px-6 py-4">
+      <motion.div initial={{ opacity: 0, x: 30 }} animate={loaded ? { opacity: 1, x: 0 } : {}} transition={{ delay: 1.5, duration: 0.8, ease }} className="glass flex gap-4 rounded-2xl px-4 py-3 md:gap-6 md:px-6 md:py-4">
         {stats.map((s) => (
-          <div key={s.label}><b className="block font-display text-3xl font-extrabold tabular-nums"><Count to={s.n} run={loaded} /></b><span className="text-sm text-soft">{s.label}</span></div>
+          <div key={s.label}><b className="block font-display text-2xl font-extrabold tabular-nums md:text-3xl"><Count to={s.n} run={loaded} /></b><span className="text-sm text-soft">{s.label}</span></div>
         ))}
       </motion.div>
     </div>
