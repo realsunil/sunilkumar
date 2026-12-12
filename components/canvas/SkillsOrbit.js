@@ -7,7 +7,7 @@ import { clamp01 } from '@/lib/scroll';
 
 const RADII = [2.6, 3.6, 4.6];
 
-function Ring({ cat, list, idx, spin }) {
+function Ring({ cat, list, idx, spin, mobile }) {
   const R = RADII[idx], color = skillColors[cat];
   return (
     <group rotation={[(idx - 1) * 0.45, 0, idx * 0.3]}>
@@ -21,8 +21,12 @@ function Ring({ cat, list, idx, spin }) {
           return (
             <group key={name} position={[Math.cos(a) * R, 0, Math.sin(a) * R]}>
               <mesh>
-                <sphereGeometry args={[r, 48, 48]} />
-                <meshPhysicalMaterial color={color} emissive={color} emissiveIntensity={0.35} roughness={0.05} metalness={0.1} clearcoat={1} envMapIntensity={2} />
+                <sphereGeometry args={mobile ? [r, 20, 20] : [r, 48, 48]} />
+                {mobile ? (
+                  <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} roughness={0.2} metalness={0.1} />
+                ) : (
+                  <meshPhysicalMaterial color={color} emissive={color} emissiveIntensity={0.35} roughness={0.05} metalness={0.1} clearcoat={1} envMapIntensity={2} />
+                )}
               </mesh>
               <Billboard position={[0, r + 0.3, 0]}>
                 <Text fontSize={0.22} color="#EAF6FF" outlineWidth={0.012} outlineColor="#06141F" anchorX="center">{name}</Text>
@@ -52,7 +56,7 @@ export default function SkillsOrbit({ mobile }) {
         <icosahedronGeometry args={[0.5, 2]} />
         <meshStandardMaterial color="#7CF2D4" emissive="#7CF2D4" emissiveIntensity={2.5} toneMapped={false} />
       </mesh>
-      {Object.entries(skills).map(([cat, list], i) => <Ring key={cat} cat={cat} list={list} idx={i} spin={spin} />)}
+      {Object.entries(skills).map(([cat, list], i) => <Ring key={cat} cat={cat} list={list} idx={i} spin={spin} mobile={mobile} />)}
     </group>
   );
 }
