@@ -9,7 +9,7 @@ export default function WorkOverlay({ onOpen }) {
   const i = useSyncExternalStore(subscribeActive, getActive, () => 0);
   const p = projects[i];
   return (
-    <div className="sticky top-0 h-screen">
+    <div className="sticky top-0 screen">
       <h2 className="absolute left-5 top-24 font-display text-3xl font-bold tracking-tight md:left-12 md:text-5xl">Things I’ve shipped.</h2>
       <div className="absolute bottom-6 left-5 right-5 md:bottom-12 md:left-12 md:right-auto md:w-[26rem]">
         <AnimatePresence mode="wait">
