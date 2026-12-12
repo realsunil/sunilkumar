@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { SECTIONS_VH as S } from '@/lib/scroll';
 import SmoothScroll from '@/components/ui/SmoothScroll';
@@ -20,6 +20,8 @@ export default function Page() {
   const [ready, setReady] = useState(false);   // shaders compiled
   const [loaded, setLoaded] = useState(false); // preloader finished
   const [open, setOpen] = useState(null);      // project index in modal
+
+  useEffect(() => { const t = setTimeout(() => setReady(true), 8000); return () => clearTimeout(t); }, []); // failsafe: never hang on the preloader
 
   return (
     <>
