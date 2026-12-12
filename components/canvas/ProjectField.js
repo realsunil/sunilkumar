@@ -51,7 +51,7 @@ function useCardTexture(p) {
       try { await document.fonts.load('700 64px "Bricolage Grotesque"'); await document.fonts.load('500 30px Figtree'); } catch (e) {}
       const c = document.createElement('canvas'); c.width = 1024; c.height = 640;
       drawCard(c.getContext('2d'), p);
-      t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+      t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = matchMedia('(pointer: coarse)').matches ? 4 : 8; // desktop keeps full sharpness
       if (!dead) setTex(t);
     })();
     return () => { dead = true; t && t.dispose(); };
@@ -67,7 +67,7 @@ function VideoMat({ url }) {
 function Panel({ p, i, mobile, onOpen }) {
   const g = useRef(), hover = useRef(false), tilt = useRef({ x: 0, y: 0 });
   const tex = useCardTexture(p);
-  const side = i % 2 ? -1 : 1, x = side * (mobile ? 0.75 : 2.5), y = (i % 3 - 1) * 0.35, z = PANEL_START - i * PANEL_GAP;
+  const side = i % 2 ? -1 : 1, x = side * (mobile ? 0.75 : 2.5), y = (i % 3 - 1) * 0.35 + (mobile ? 0.55 : 0), z = PANEL_START - i * PANEL_GAP;
   const base = mobile ? 0.62 : 1;
   useFrame(({ camera, clock }, dt) => {
     const reveal = smooth(110, 200, vhNow());
@@ -87,7 +87,11 @@ function Panel({ p, i, mobile, onOpen }) {
         <meshBasicMaterial color="#4C8DFF" transparent opacity={0.12} toneMapped={false} />
       </mesh>
       <RoundedBox args={[3.4, 2.2, 0.1]} radius={0.07} smoothness={4}>
-        <meshPhysicalMaterial color="#9fd0ff" transparent opacity={0.22} roughness={0.08} metalness={0.2} clearcoat={1} clearcoatRoughness={0.05} envMapIntensity={2} />
+        {mobile ? (
+          <meshStandardMaterial color="#9fd0ff" transparent opacity={0.22} roughness={0.1} metalness={0.3} envMapIntensity={1.5} />
+        ) : (
+          <meshPhysicalMaterial color="#9fd0ff" transparent opacity={0.22} roughness={0.08} metalness={0.2} clearcoat={1} clearcoatRoughness={0.05} envMapIntensity={2} />
+        )}
       </RoundedBox>
       <mesh
         position={[0, 0, 0.056]}
