@@ -32,3 +32,7 @@ html.lenis, html.lenis body { height: auto; }
   .tag { padding: .2rem .7rem; border: 1px solid rgba(255,255,255,.2); border-radius: 9999px; font-size: .8rem; color: #BFD6E6; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+html { -webkit-tap-highlight-color: transparent; }
+.screen { height: 100vh; height: 100svh; }
+.sec { height: calc(var(--h) * 1vh); height: calc(var(--h) * 1svh); }
