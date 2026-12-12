@@ -11,7 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 export default function SmoothScroll({ rootRef, locked }) {
   useEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = reduce ? null : new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const lenis = reduce || touch ? null : new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
     scroll.lenis = lenis;
     lenis?.on('scroll', ScrollTrigger.update);
     const tick = (t) => lenis?.raf(t * 1000);
