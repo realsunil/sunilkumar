@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, Sparkles, PerformanceMonitor } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette, ToneMapping } from '@react-three/postprocessing';
@@ -23,15 +23,18 @@ function Rig({ mobile }) {
   return null;
 }
 
-// Compiles shaders up-front so the preloader hides the hitch, then reports ready
+// Reports "ready" from whichever signal comes first: shader pre-compile, 30 rendered frames, or a 3s timeout.
+// (Relying on compileAsync alone could hang in production builds.)
 function Ready({ onReady }) {
   const { gl, scene, camera } = useThree();
+  const done = useRef(false), frames = useRef(0);
+  const fire = () => { if (!done.current) { done.current = true; setTimeout(onReady, 300); } };
   useEffect(() => {
-    let off = false;
-    const go = () => !off && setTimeout(onReady, 400);
-    (gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve()).then(go, go);
-    return () => { off = true; };
+    const t = setTimeout(fire, 3000);
+    try { (gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve()).then(fire, fire); } catch (e) { fire(); }
+    return () => clearTimeout(t);
   }, []); // eslint-disable-line
+  useFrame(() => { if (++frames.current === 30) fire(); });
   return null;
 }
 
